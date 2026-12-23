@@ -4,8 +4,9 @@
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
+    <meta name="theme-color" content="__PAGE_LIGHT__" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
@@ -15,12 +16,31 @@
       fetchpriority="high"
     />
     <title>Zhivche Gligorov - Fullstack Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Zhivche Gligorov, a fullstack engineer based in Skopje."
+    />
+    <meta name="application-name" content="Zhivche Gligorov Portfolio" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zhivche Gligorov Portfolio" />
+    <meta property="og:title" content="Zhivche Gligorov – Fullstack Engineer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Zhivche Gligorov, a fullstack engineer based in Skopje."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Zhivche Gligorov Portfolio"
+      }
+    </script>
     <style>
       html {
-        background: rgb(221, 225, 196);
+        background: __PAGE_LIGHT__;
       }
       html[data-theme='dark'] {
-        background: rgb(35, 43, 37);
+        background: __PAGE_DARK__;
         color-scheme: dark;
       }
     </style>
@@ -32,6 +52,9 @@
             ? 'dark'
             : 'light';
         document.documentElement.dataset.theme = t;
+        if (t === 'dark')
+          document.querySelector('meta[name="theme-color"]').content =
+            '__PAGE_DARK__';
       } catch (e) {}
     </script>
   </head>

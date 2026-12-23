@@ -1,10 +1,11 @@
 import { Email, GitHub, LinkedIn, Strava } from './components/icons';
+import { period, type Job } from './lib/experience';
 
 const GITHUB_URL = 'https://github.com/swiftmg0d';
 
 export const profile = {
-  name: 'zhivche gligorov',
-  role: 'fullstack engineer',
+  name: 'Zhivche Gligorov',
+  role: 'Fullstack Engineer',
   company: {
     name: 'Valtech',
     href: 'https://www.valtech.com/',
@@ -12,6 +13,22 @@ export const profile = {
   birthDate: '2002-09-23T18:30:00Z',
   city: 'Skopje',
   timeZone: 'Europe/Skopje',
+};
+
+export const about = {
+  label: 'About this page',
+  title: 'Why am I running?',
+  paragraphs: [
+    'Because running is a big part of my life away from the keyboard, and it’s how I like to work too: steady pace, a bit better each time, and finish what you start.',
+    'So this portfolio is a small race. The dots on the runner are checkpoints: who I am, where I’ve worked, what I’ve built and studied. At the end, tear off the bib to take my CV with you.',
+  ],
+};
+
+export const cv = {
+  href: '/zhivche_gligorov-cv.pdf',
+  fileName: 'Zhivche_Gligorov-CV.pdf',
+  number: '842',
+  event: 'Dev Run',
 };
 
 export const socialLinks = [
@@ -29,22 +46,36 @@ export const socialLinks = [
   { label: 'Email', href: 'mailto:zhivche.gligorov@gmail.com', Icon: Email },
 ];
 
-export interface HotspotItem {
+export const jobs: Job[] = [
+  {
+    title: 'Associate Fullstack Engineer',
+    company: profile.company.name,
+    start: '2025-12',
+  },
+  {
+    title: 'Trainee Fullstack Engineer',
+    company: profile.company.name,
+    start: '2025-06',
+    end: '2025-11',
+  },
+];
+
+interface HotspotItem {
   title: string;
   meta?: string;
-  text?: string;
   href?: string;
+  label?: string;
 }
 
-export interface Hotspot {
+export type Hotspot = {
   id: string;
   x: number;
   y: number;
   label: string;
   title: string;
-  body?: string;
-  items?: HotspotItem[];
-}
+} & (
+  { points: string[]; items?: never } | { items: HotspotItem[]; points?: never }
+);
 
 export const hotspots: Hotspot[] = [
   {
@@ -53,10 +84,12 @@ export const hotspots: Hotspot[] = [
     y: 5,
     label: 'About',
     title: 'the short version',
-    body: `Versatile developer with a positive attitude, quick learning ability, 
-    and strong adaptability. Confident working with JavaScript frameworks across 
-    frontend and backend, with a keen interest in DevOps and AI trends. Collaborative, 
-    curious, and genuinely enjoy the craft.`,
+    points: [
+      'Fullstack, powered by JavaScript',
+      'Keen on DevOps and AI trends',
+      'Quick learner, adaptable, collaborative',
+      'Off the keyboard: Formula 1, running and, of course, the gym',
+    ],
   },
   {
     id: 'experience',
@@ -64,21 +97,10 @@ export const hotspots: Hotspot[] = [
     y: 29,
     label: 'Experience',
     title: 'shipping real things',
-    items: [
-      {
-        title: 'Associate Fullstack Engineer',
-        meta: 'Valtech · Dec 2025 – Now',
-        text: `Developed and maintained business-critical BMG applications (Smart Match, myBMG, and DealHub), 
-        contributing to full-stack development, API design, frontend architecture, feature implementation, 
-        testing, and TypeScript refactoring.`,
-      },
-      {
-        title: 'Trainee Fullstack Engineer',
-        meta: 'Valtech · Jun 2025 – Nov 2025',
-        text: `Contributed to full-stack development of ETW, a platform for generating, editing, sharing, 
-        and downloading personalized documents using customizable templates and Excel data.`,
-      },
-    ],
+    items: jobs.map((job) => ({
+      title: job.title,
+      meta: `${job.company} · ${period(job)}`,
+    })),
   },
   {
     id: 'projects',
@@ -89,28 +111,27 @@ export const hotspots: Hotspot[] = [
     items: [
       {
         title: 'tempo-sync',
-        text: 'Full-stack fitness & music analytics, connects Strava workouts with Spotify listening data for AI-powered performance insights.',
         href: `${GITHUB_URL}/tempo-sync`,
       },
       {
         title: 'TravelGuard',
-        text: 'A travel companion app that helps you plan and organize your trips.',
         href: `${GITHUB_URL}/TravelGuard`,
       },
       {
         title: 'WineWithMe',
-        text: 'A comprehensive platform for wine enthusiasts and tourists to explore wineries across Macedonia, providing detailed information and locations of numerous wineries.',
         href: `${GITHUB_URL}/Portfolio`,
       },
       {
         title: 'Can you pass Visual programming',
-        text: 'A 2D game built with C# using Windows Forms, featuring two characters: the main character collects points while the opponent tries to reduce them, with two levels: AIT Level (beginner) and CS Level (advanced).',
         href: `${GITHUB_URL}/Can-you-pass-Visual-programming`,
       },
       {
         title: 'FaceSwapApplication',
-        text: 'A desktop application that allows users to swap faces in images and videos using advanced computer vision techniques.',
         href: `${GITHUB_URL}/FaceSwapApplication`,
+      },
+      {
+        title: 'More on GitHub',
+        href: `${GITHUB_URL}?tab=repositories`,
       },
     ],
   },
@@ -122,26 +143,20 @@ export const hotspots: Hotspot[] = [
     title: 'learning journey',
     items: [
       {
+        label: 'Education',
         title: 'Bachelor of Computer Science',
         meta: 'Faculty of Computer Science and Engineering, in Skopje · 2021 – 2025',
       },
       {
+        label: 'Education',
         title: 'High School Diploma',
         meta: 'SOU Kosta Susinov, in Radovish · 2017 – 2021',
       },
-    ],
-  },
-  {
-    id: 'running',
-    x: 29,
-    y: 69,
-    label: 'Running',
-    title: 'off the keyboard',
-    items: [
-      // { title: 'This month', meta: '184.2 km' },
-      // { title: '5K PR', meta: '19:42' },
-      // { title: '10K PR', meta: '41:18' },
-      { title: 'Work in progress', meta: 'TBD' },
+      {
+        label: 'Certifications',
+        title: 'Claude Certified Developer - Foundations',
+        href: 'https://www.credly.com/badges/0854b83d-917e-40b1-927d-e6502ed08eac',
+      },
     ],
   },
 ];

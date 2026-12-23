@@ -1,0 +1,14 @@
+# Zhivche Gligorov
+
+> Portfolio of Zhivche Gligorov, a fullstack engineer based in Skopje.
+
+## About
+
+- Associate Fullstack Engineer at Valtech since December 2025, after a trainee role there from June to November 2025
+- Fullstack, powered by JavaScript, with an interest in DevOps and AI
+- Bachelor of Computer Science, Faculty of Computer Science and Engineering, Skopje (2021 – 2025)
+
+## Links
+
+- [GitHub](https://github.com/swiftmg0d): code and side projects
+- [LinkedIn](https://www.linkedin.com/in/zhivche-gligorov/): work history and contact

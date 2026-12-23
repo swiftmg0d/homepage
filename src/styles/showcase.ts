@@ -1,6 +1,6 @@
 import { css } from 'goober';
-import { canopy, overline } from './mixins';
-import { colors, ease, radius } from './tokens';
+import { canopy, hover, overline, transitions } from './mixins';
+import { ease, radius } from './tokens';
 
 const RATIO = 342 / 876;
 
@@ -10,16 +10,12 @@ export const stage = css`
   padding: 0 1.5rem;
 `;
 
-export const pending = css`
-  opacity: 0;
-`;
-
 export const figure = css`
   grid-area: 1 / 1;
   place-self: center;
   position: relative;
   aspect-ratio: ${RATIO};
-  height: min(100%, 62dvh);
+  height: min(100%, max(62dvh, 22rem));
   max-width: 100%;
 
   .photo {
@@ -30,8 +26,9 @@ export const figure = css`
   img {
     width: 100%;
     height: 100%;
-    display: block;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
 `;
 
@@ -50,15 +47,15 @@ export const dot = css`
     width: 0.75rem;
     height: 0.75rem;
     border-radius: ${radius.full};
-    background: ${colors.forest};
-    border: 2px solid ${colors.cream};
+    background: var(--mark);
+    border: 2px solid var(--mark-ink);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-    transition:
-      transform 200ms ${ease.standard},
-      background 200ms;
+    ${transitions('background 200ms', `transform 200ms ${ease.standard}`)}
   }
-  &:hover::before {
-    transform: scale(1.25);
+  ${hover} {
+    &:hover::before {
+      transform: scale(1.25);
+    }
   }
   &::after {
     ${canopy}
@@ -75,7 +72,14 @@ export const dot = css`
     opacity: 0;
     transition: opacity 150ms ease-out;
   }
-  @media (hover: hover) {
+  @media (max-width: 30rem) {
+    &::after {
+      width: max-content;
+      max-width: 9rem;
+      white-space: normal;
+    }
+  }
+  ${hover} {
     &[aria-expanded='false']:hover::after {
       opacity: 1;
     }
@@ -87,11 +91,25 @@ export const dot = css`
     outline: none;
   }
   &:focus-visible::before {
-    box-shadow: 0 0 0 3px rgba(244, 245, 237, 0.6);
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--mark-ink),
+      0 0 0 4px var(--mark);
+  }
+  &:active::before {
+    transform: scale(1.25);
   }
   &[aria-expanded='true']::before {
-    background: ${colors.cream};
-    border-color: ${colors.forest};
+    background: var(--mark-ink);
+    border-color: var(--mark);
     transform: scale(1.4);
+  }
+  &[aria-expanded='true']:active::before {
+    transform: scale(1.25);
+  }
+  ${hover} {
+    &[aria-expanded='false']:active::before {
+      transform: scale(1.1);
+    }
   }
 `;

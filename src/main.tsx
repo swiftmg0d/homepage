@@ -1,9 +1,21 @@
 import { createRoot } from 'react-dom/client';
-import { RouterProvider } from '@tanstack/react-router';
+import { Hero } from './components/Hero';
+import { ThemeProvider } from './lib/theme';
 import { injectGlobals } from './styles/globals';
-import { router } from './router';
+
+addEventListener('vite:preloadError', () => {
+  try {
+    if (sessionStorage.getItem('reloaded-build') === import.meta.url) return;
+    sessionStorage.setItem('reloaded-build', import.meta.url);
+  } catch {
+    return;
+  }
+  location.reload();
+});
 
 injectGlobals();
 createRoot(document.getElementById('root')!).render(
-  <RouterProvider router={router} />,
+  <ThemeProvider>
+    <Hero />
+  </ThemeProvider>,
 );

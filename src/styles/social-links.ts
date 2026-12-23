@@ -1,9 +1,18 @@
 import { css } from 'goober';
-import { controlBox, glass, icon14, pressable } from './mixins';
+import {
+  controlBox,
+  glass,
+  hover,
+  icon14,
+  pressable,
+  transitions,
+  fg,
+} from './mixins';
 import { ease, radius } from './tokens';
 
 export const bar = css`
-  ${glass('rgba(255, 255, 255, 0.1)', 'rgba(255, 255, 255, 0.1)')}
+  ${glass(fg(10), fg(10))}
+  border-radius: calc(${radius.xl} + 0.25rem + 1px);
   ${icon14}
   display: flex;
   align-items: center;
@@ -17,12 +26,20 @@ export const bar = css`
     ${controlBox}
     ${pressable}
     border-radius: ${radius.xl};
-    color: rgba(255, 255, 255, 0.8);
-    transition: all 200ms ${ease.standard};
+    color: ${fg(80)};
+    ${transitions(
+      `color 200ms ${ease.standard}, background-color 200ms ${ease.standard}`,
+      `transform 160ms ${ease.press}`,
+    )}
   }
-  a:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
+  ${hover} {
+    a:hover {
+      color: var(--fg);
+      background: ${fg(10)};
+      transform: translateY(-2px);
+    }
+    a:active {
+      transform: translateY(-2px) scale(0.95);
+    }
   }
 `;

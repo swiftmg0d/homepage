@@ -1,14 +1,23 @@
 import { css } from 'goober';
-import { controlBox, glass, icon14, pressable } from './mixins';
-import { ease } from './tokens';
+import {
+  controlBox,
+  glass,
+  icon14,
+  motionSafe,
+  pressable,
+  transitions,
+  fg,
+} from './mixins';
+import { colors, ease } from './tokens';
 
 export const button = css`
   ${controlBox}
-  ${glass('rgba(55, 75, 57, 0.12)', 'rgba(55, 75, 57, 0.28)')}
+  ${glass(fg(10), fg(10))}
   ${pressable}
-  box-shadow: rgba(0, 0, 0, 0.1) 0 1px 3px, rgba(255, 255, 255, 0.4) 0 1px 0 inset;
-  user-select: none;
-  transition: all 300ms ${ease.standard};
+  box-shadow: rgba(0, 0, 0, 0.1) 0 1px 3px;
+  ${motionSafe} {
+    transition: transform 150ms ${ease.out};
+  }
 `;
 
 export const icons = css`
@@ -18,26 +27,32 @@ export const icons = css`
   justify-content: center;
   width: 1rem;
   height: 1rem;
-  color: rgb(31, 44, 33);
+  color: var(--fg);
   ${icon14}
 
   svg {
-    transition: all 300ms ${ease.standard};
+    ${transitions(
+      `opacity 300ms ${ease.swap}`,
+      `transform 300ms ${ease.swap}, filter 300ms ${ease.swap}`,
+    )}
   }
   .moon {
     position: absolute;
     inset: 0;
     margin: auto;
-    color: #6ee7b7;
-    transform: scale(0.5) rotate(-90deg);
+    color: ${colors.powderBlue};
+    transform: scale(0.25);
+    filter: blur(4px);
     opacity: 0;
   }
   &[data-dark='true'] .sun {
-    transform: scale(0.5) rotate(90deg);
+    transform: scale(0.25);
+    filter: blur(4px);
     opacity: 0;
   }
   &[data-dark='true'] .moon {
     transform: none;
+    filter: none;
     opacity: 1;
   }
 `;

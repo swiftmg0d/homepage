@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useTheme } from '../lib/theme';
 import { row } from '../styles/masthead';
 import { profile } from '../content';
+import { About } from './About';
 
 const clock = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
@@ -24,18 +24,15 @@ function useLocalTime() {
 }
 
 export function Masthead() {
-  const { mode } = useTheme();
   const time = useLocalTime();
   return (
-    <div
-      className={row}
-      style={{ color: mode === 'dark' ? '#f4f5ed' : '#374b39' }}
-    >
+    <div className={row}>
       <span className='rule' />
       <span className='meta'>
         {profile.city}
         <time dateTime={time}>{time}</time>
       </span>
+      <About />
     </div>
   );
 }

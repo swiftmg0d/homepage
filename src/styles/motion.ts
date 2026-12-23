@@ -1,35 +1,37 @@
 import { css, keyframes } from 'goober';
 import { ease } from './tokens';
 
-const fadeIn = keyframes`
-  from { opacity: 0; }
+const FAINT = 0.01;
+
+const fade = (opacity: number) => keyframes`
+  from { opacity: ${opacity}; }
   to { opacity: 1; }
 `;
-const fadeUp = keyframes`
-  from { opacity: 0; transform: translateY(16px); }
+const fadeIn = fade(0);
+const from = (transform: string, opacity = 0) => keyframes`
+  from { opacity: ${opacity}; transform: ${transform}; }
   to { opacity: 1; transform: none; }
 `;
-const rise = keyframes`
-  from { opacity: 0; transform: translateY(32px) scale(0.96); filter: blur(8px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-`;
-const cardIn = keyframes`
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-`;
+const fadeUp = from('translateY(16px)');
+const rise = from('translateY(32px) scale(0.96)', FAINT);
+const popIn = from('scale(0.9)');
 
-const animate = (value: string) => css`
+const animate = (value: string, still = fadeIn) => css`
   animation: ${value};
   @media (prefers-reduced-motion: reduce) {
-    animation: none;
+    animation-name: ${still};
   }
 `;
 
 export const motion = {
+  pending: css`
+    opacity: 0;
+  `,
   fadeIn: (delayMs: number) =>
-    animate(`${fadeIn} 800ms ease-out ${delayMs}ms both`),
+    animate(`${fadeIn} 400ms ${ease.emphasized} ${delayMs}ms both`),
   fadeUp: (delayMs: number) =>
-    animate(`${fadeUp} 800ms ${ease.emphasized} ${delayMs}ms both`),
-  rise: animate(`${rise} 1100ms ${ease.emphasized} 150ms both`),
-  cardIn: animate(`${cardIn} 250ms ${ease.emphasized} both`),
+    animate(`${fadeUp} 500ms ${ease.emphasized} ${delayMs}ms both`),
+  popIn: (delayMs: number) =>
+    animate(`${popIn} 300ms ${ease.emphasized} ${delayMs}ms both`),
+  rise: animate(`${rise} 600ms ${ease.emphasized} both`, fade(FAINT)),
 };

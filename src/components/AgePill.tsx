@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pill } from '../styles/age-pill';
+import { finePointer } from '../styles/mixins';
 import { profile } from '../content';
 
 const BIRTH = new Date(profile.birthDate).getTime();
@@ -7,39 +8,48 @@ const MS_YEAR = 365.2425 * 24 * 60 * 60 * 1000;
 const ageNow = () => (Date.now() - BIRTH) / MS_YEAR;
 
 export function AgePill() {
-  const [active, setActive] = useState(false);
-  const [text, setText] = useState(() => String(Math.floor(ageNow())));
-  const raf = useRef(0);
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const active = hovered || pinned;
+  const [live, setLive] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!active) {
-      setText(String(Math.floor(ageNow())));
-      return;
-    }
+    if (!active) return;
+    let raf = 0;
     const tick = () => {
-      setText(ageNow().toFixed(8));
-      raf.current = requestAnimationFrame(tick);
+      setLive(ageNow().toFixed(8));
+      raf = requestAnimationFrame(tick);
     };
-    tick();
-    return () => cancelAnimationFrame(raf.current);
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      setLive(null);
+    };
   }, [active]);
 
-  const touch =
-    typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches;
+  const touch = !matchMedia(finePointer).matches;
 
   return (
     <button
       type='button'
       className={pill}
-      aria-label='Toggle precise age counter'
-      onMouseEnter={() => !touch && setActive(true)}
-      onMouseLeave={() => !touch && setActive(false)}
-      onFocus={() => !touch && setActive(true)}
-      onBlur={() => setActive(false)}
-      onClick={() => touch && setActive((a) => !a)}
+      aria-pressed={pinned}
+      onMouseEnter={() => !touch && setHovered(true)}
+      onMouseLeave={() => !touch && setHovered(false)}
+      onFocus={() => !touch && setHovered(true)}
+      onBlur={() => {
+        setHovered(false);
+        setPinned(false);
+      }}
+      onClick={() => setPinned((p) => !p)}
     >
-      <span className='lbl'>AGE</span>
-      <span className='num'>{text}</span>
+      <span className='lbl' aria-hidden='true'>
+        Age
+      </span>
+      <span className='num' aria-hidden='true'>
+        {live ?? Math.floor(ageNow())}
+      </span>
+      <span className='sr'>Age {Math.floor(ageNow())}</span>
     </button>
   );
 }

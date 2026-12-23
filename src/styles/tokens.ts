@@ -1,7 +1,51 @@
-export const gradients = {
-  light:
-    'linear-gradient(rgb(221, 225, 196) 0%, rgb(221, 225, 196) 32%, rgb(206, 212, 181) 39%, rgb(188, 196, 162) 45%, rgb(166, 178, 143) 50%, rgb(140, 156, 121) 55%, rgb(113, 133, 99) 60%, rgb(86, 111, 78) 65%, rgb(66, 92, 62) 70%, rgb(55, 75, 57) 76%, rgb(55, 75, 57) 100%)',
-  dark: 'linear-gradient(rgb(35, 43, 37) 0%, rgb(28, 36, 30) 25%, rgb(22, 29, 24) 45%, rgb(19, 26, 21) 60%, rgb(15, 23, 18) 78%, rgb(10, 15, 12) 100%)',
+export const colors = {
+  azureMist: '#ebf4f5',
+  aliceBlue: '#e2ecf2',
+  aliceBlue2: '#d9e5ee',
+  paleSky: '#d0ddeb',
+  paleSky2: '#c7d5e7',
+  paleSky3: '#becee4',
+  powderBlue: '#b5c6e0',
+  deepSlate: '#1d2c44',
+  slate: '#2f4a73',
+  night: '#060a14',
+} as const;
+
+export const skyRamp = [
+  colors.azureMist,
+  colors.aliceBlue,
+  colors.aliceBlue2,
+  colors.paleSky,
+  colors.paleSky2,
+  colors.paleSky3,
+  colors.powderBlue,
+];
+
+export const inkRamp = [
+  colors.deepSlate,
+  '#20314b',
+  '#253756',
+  '#283c5d',
+  '#2c4368',
+  '#2f486f',
+  '#344f79',
+];
+
+export const themes = {
+  light: {
+    page: colors.aliceBlue2,
+    fg: colors.deepSlate,
+    accent: colors.deepSlate,
+    mark: colors.deepSlate,
+    markInk: colors.azureMist,
+  },
+  dark: {
+    page: colors.night,
+    fg: '#ffffff',
+    accent: colors.paleSky,
+    mark: colors.slate,
+    markInk: colors.azureMist,
+  },
 } as const;
 
 export const fonts = {
@@ -10,22 +54,17 @@ export const fonts = {
   mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
 } as const;
 
-export const colors = {
-  forest: '#374b39',
-  cream: '#f4f5ed',
-  sage: '#dde1c4',
-  forestLine: 'rgba(221, 225, 196, 0.15)',
-} as const;
-
 export const ease = {
   standard: 'cubic-bezier(0.4, 0, 0.2, 1)',
   out: 'cubic-bezier(0, 0, 0.2, 1)',
+  inOut: 'cubic-bezier(0.77, 0, 0.175, 1)',
   emphasized: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  swap: 'cubic-bezier(0.2, 0, 0, 1)',
+  press: 'cubic-bezier(0.23, 1, 0.32, 1)',
 } as const;
 
 export const radius = {
   sm: '0.25rem',
-  md: '0.5rem',
   xl: '0.75rem',
   full: '9999px',
 } as const;
